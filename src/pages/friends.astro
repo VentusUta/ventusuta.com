@@ -12,62 +12,73 @@ const friends = (await getCollection("links")).sort((a, b) =>
 	<p>下列站点头像的URL由各站长提供，加载速度可能不同。</p>
 	<p>我的信息：</p>
 	<ul style="word-break: break-word;">
-		<li>标题：Ventus Uta</li>
-		<li>头像：https://avatars.githubusercontent.com/u/135337676?v=4</li>
-		<li>链接：https://ventusuta.com/</li>
-		<li>描述：8点，Classroom见</li>
-		<li>RSS（只有网络日志）：https://ventusuta.com/rss.xml</li>
+		<li>
+			标题：<code>Ventus Uta</code>
+		</li>
+		<li>
+			头像：<code>https://ventusuta.com/apple-touch-icon.png</code>
+		</li>
+		<li>
+			链接：<code>https://ventusuta.com/</code>
+		</li>
+		<li>
+			描述：<code>Lay down your pieces and let’s begin.</code>
+		</li>
+		<li>
+			RSS（只有网络日志）：<code>https://ventusuta.com/rss.xml</code>
+		</li>
 	</ul>
-	<p>如果我们熟悉的话，可以给我的邮箱发邮件来互联：<a href="mailto:ventusuta@gmail.com">ventusuta@gmail.com</a>。</p>
+	<p>
+		如果我们熟悉的话，可以给我的邮箱发邮件来互联：
+		<a href="mailto:ventusuta@gmail.com">ventusuta@gmail.com</a>。
+	</p>
 	<p>
 		友情链接需要提供的信息：标题、头像URL（请勿提交SVG格式）、链接、描述、RSS/Atom链接（如果有）。
 	</p>
-	{
-		friends.length === 0 ? (
-			<p>还没有友链。</p>
-		) : (
-			<ul class="friend-list">
-				{friends.map((friend) => (
-					<li class="friend-card">
-						{friend.data.icon ? (
-							<img
-								class="friend-icon"
-								src={friend.data.icon}
-								alt=""
-								width="32"
-								height="32"
-							/>
-						) : (
-							<span class="friend-icon" aria-hidden="true">
-								{friend.data.name.slice(0, 1)}
-							</span>
-						)}
-						<div class="friend-body">
-							<div class="friend-heading">
+	{friends.length === 0 ? (
+		<p>还没有友链。</p>
+	) : (
+		<ul class="friend-list">
+			{friends.map((friend) => (
+				<li class="friend-card">
+					{friend.data.icon ? (
+						<img
+							class="friend-icon"
+							src={friend.data.icon}
+							alt=""
+							width="32"
+							height="32"
+						/>
+					) : (
+						<span class="friend-icon" aria-hidden="true">
+							{friend.data.name.slice(0, 1)}
+						</span>
+					)}
+					<div class="friend-body">
+						<div class="friend-heading">
+							<a
+								class="friend-name"
+								href={friend.data.url}
+								rel="noopener noreferrer"
+							>
+								{friend.data.name}
+							</a>
+							{friend.data.rss && (
 								<a
-									class="friend-name"
-									href={friend.data.url}
+									class="friend-rss"
+									href={friend.data.rss}
 									rel="noopener noreferrer"
 								>
-									{friend.data.name}
+									RSS/Atom
 								</a>
-								{friend.data.rss && (
-									<a
-										class="friend-rss"
-										href={friend.data.rss}
-										rel="noopener noreferrer"
-									>
-										RSS/Atom
-									</a>
-								)}
-							</div>
-							{friend.data.description && (
-								<p>{friend.data.description}</p>
 							)}
 						</div>
-					</li>
-				))}
-			</ul>
-		)
-	}
+						{friend.data.description && (
+							<p>{friend.data.description}</p>
+						)}
+					</div>
+				</li>
+			))}
+		</ul>
+	)}
 </BaseLayout>
