@@ -10,31 +10,40 @@ const friends = (await getCollection("links")).sort((a, b) =>
 <BaseLayout title="友情链接" description="Ventus Uta的朋友们">
 	<h1 class="page-title">友情链接</h1>
 	<p>下列站点头像的URL由各站长提供，加载速度可能不同。</p>
-	<p>我的信息：</p>
-	<ul style="word-break: break-word;">
-		<li>
-			标题：<code>Ventus Uta</code>
-		</li>
-		<li>
-			头像：<code>https://ventusuta.com/apple-touch-icon.png</code>
-		</li>
-		<li>
-			链接：<code>https://ventusuta.com/</code>
-		</li>
-		<li>
-			描述：<code>Lay down your pieces and let’s begin.</code>
-		</li>
-		<li>
-			RSS（只有网络日志）：<code>https://ventusuta.com/rss.xml</code>
-		</li>
-	</ul>
-	<p>
-		如果我们熟悉的话，可以给我的邮箱发邮件来互联：
-		<a href="mailto:ventusuta@gmail.com">ventusuta@gmail.com</a>。
-	</p>
-	<p>
-		友情链接需要提供的信息：标题、头像URL（请勿提交SVG格式）、链接、描述、RSS/Atom链接（如果有）。
-	</p>
+	<details>
+		<summary>友情链接互联相关信息（点击展开）</summary>
+		<p>我的信息：</p>
+		<ul style="word-break: break-word;">
+			<li>
+				标题：<code>Ventus Uta</code>
+			</li>
+			<li>
+				头像：<code>https://ventusuta.com/apple-touch-icon.png</code>
+			</li>
+			<li>
+				链接：<code>https://ventusuta.com/</code>
+			</li>
+			<li>
+				描述：<code>Lay down your pieces and let’s begin.</code>
+			</li>
+			<li>
+				RSS（只有网络日志）：<code>https://ventusuta.com/rss.xml</code>
+			</li>
+		</ul>
+		<p>
+			如果我们熟悉的话，可以给我的邮箱发邮件（<a href="mailto:ventusuta@gmail.com">ventusuta@gmail.com</a>）或在SNS上私聊我来互联。
+		</p>
+		<p>
+			友情链接需要提供的信息：
+			<ul>
+				<li>标题；</li>
+				<li>头像URL（SVG格式以外）；</li>
+				<li>链接；</li>
+				<li>描述（如果有）；</li>
+				<li>RSS/Atom链接（如果有）。</li>
+			</ul>
+		</p>
+	</details>
 	{friends.length === 0 ? (
 		<p>还没有友链。</p>
 	) : (
